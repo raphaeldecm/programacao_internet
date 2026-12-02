@@ -9,7 +9,9 @@ def cadastrar_usuario(request):
     if request.method == "POST":
         form = UsuarioForm(request.POST)
         if form.is_valid():
-            form.save()
+            usuario = form.save()
+            grupo = form.cleaned_data["grupo"]
+            usuario.groups.add(grupo)
             messages.success(request, "Usuário cadastrado com sucesso!")
             return redirect("login")
         else:

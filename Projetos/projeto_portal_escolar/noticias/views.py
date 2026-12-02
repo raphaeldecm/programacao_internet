@@ -145,6 +145,7 @@ def noticia_create_view(request):
     })
 
 @login_required
+@user_passes_test(user_editor)
 def noticia_update_view(request, noticia_id):
     noticia = models.Noticia.objects.get(id=noticia_id)
 
@@ -163,6 +164,7 @@ def noticia_update_view(request, noticia_id):
     })
 
 @login_required
+@user_passes_test(user_editor)
 def noticia_delete_view(request, noticia_id):
     noticia = models.Noticia.objects.get(id=noticia_id)
 
